@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RUMMA Studio | Architecture &amp; Cultural Astronomy — Badriyah Alsalem</title>
+<meta name="description" content="RUMMA Studio is the creative consultancy practice of Kuwaiti architect and researcher Badriyah Alsalem, exploring architecture and design through Arab cultural astronomy.">
+<meta name="author" content="Badriyah Alsalem">
+<link rel="canonical" href="https://rummastudio.com/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rummastudio.com/">
+<meta property="og:title" content="RUMMA Studio | Architecture &amp; Cultural Astronomy — Badriyah Alsalem">
+<meta property="og:description" content="RUMMA Studio is the creative consultancy practice of Kuwaiti architect and researcher Badriyah Alsalem, exploring architecture and design through Arab cultural astronomy.">
+<meta property="og:image" content="https://rummastudio.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RUMMA Studio | Architecture &amp; Cultural Astronomy — Badriyah Alsalem">
+<meta name="twitter:description" content="RUMMA Studio is the creative consultancy practice of Kuwaiti architect and researcher Badriyah Alsalem, exploring architecture and design through Arab cultural astronomy.">
+<meta name="twitter:image" content="https://rummastudio.com/og-image.jpg">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Amiri:wght@400&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===================== EASY KNOBS ===================== */
+:root{
+  --bg:#FFFFFF;                   /* white */
+  --ink:#0026E5;                  /* brand blue: text */
+  --accent:#0026E5;               /* brand blue: tags, chips */
+  --side:clamp(360px,31vw,470px); /* narrow left column */
+  --logo-h:58px;                  /* logo height in the top bar */
+  --top-h:calc(var(--g) * 2 + 68px);  /* the margin, the logo, the margin */
+  /* type scale */
+  --label-size:12px;
+  --text-size:18px;
+  --statement-size:24px;          /* = title size: the type scale is 12 / 16 / 18 / 24 */
+  --title-size:24px;
+  --g:44px;                       /* the one spacing unit everything lines up to */
+  --serif:"EB Garamond",Garamond,Georgia,serif;
+  --sans:"Inter Tight",Helvetica,Arial,sans-serif;
+  --arabic:"Amiri","EB Garamond",serif;          /* Arabic text */
+}
+/* ====================================================== */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:var(--text-size)/1.42 var(--serif);-webkit-font-smoothing:antialiased;overflow:hidden;height:100vh;
+  display:grid;grid-template-columns:var(--side) 1fr;grid-template-rows:var(--top-h) minmax(0,1fr) var(--foot-h);grid-template-areas:"top top" "side main" "foot foot"}
+
+/* ---------- top bar: logo + tonight's manzil only ---------- */
+.top{grid-area:top;position:relative;z-index:30;display:grid;grid-template-columns:var(--side) 1fr auto;align-items:end;padding:0 var(--g) var(--g) 0}
+.top .sky{grid-column:3}  /* above the tabs and video so the manzil card can open over them */
+.top .logo{width:calc(var(--side) - var(--g) * 2);height:auto;display:block;margin-left:var(--g)}   /* same width as the left column */
+a{color:inherit;text-decoration:none}
+img,video{display:block}
+button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+.label{font:500 var(--label-size)/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase}
+
+/* ---------- left: who we are ---------- */
+aside{grid-area:side;min-height:0;display:flex;flex-direction:column;padding:0 var(--g) var(--g);overflow-y:auto;scrollbar-width:none}
+aside::-webkit-scrollbar{display:none}
+aside .statement{margin:-5px 0 0;font-size:var(--statement-size);line-height:1.22;text-wrap:balance}
+aside .label{display:block;margin:calc(var(--g) * 1.25) 0 10px}   /* sections in the left column */
+aside p{margin-bottom:14px}
+aside a.u{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+/* Resistant Atlas: always black with its two-oval mark, to set it apart from RUMMA blue */
+a.ra{color:#000;text-decoration:none;white-space:nowrap}
+a.ra .ra-mark{display:inline-block;width:1.5em;height:auto;margin-right:.3em;vertical-align:-.04em;overflow:visible}
+a.ra .ra-mark ellipse{fill:none;stroke:#000;stroke-width:.8px;vector-effect:non-scaling-stroke}
+a.ra span{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+aside .grow{flex:1;min-height:0}
+aside .services{list-style:none;margin:0 0 14px}
+aside .services li{line-height:1.42}
+aside .contact .label{margin-top:calc(var(--g) * 1.25)}   /* same gap as the other sections */
+aside .contact a{font-size:var(--text-size);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+/* small tabs, like browser tabs: the active one joins the page below */
+
+/* moving ribbon of client logos */
+/* ---------- footer: contact + client logos ---------- */
+:root{--foot-h:0px;--foot-bg:#EAE4D6;--logo-band:40px}
+.foot{grid-area:foot;display:flex;align-items:center;background:var(--foot-bg);padding:0 var(--g)}
+.foot .label{display:block;margin-bottom:6px}
+.foot-contact{padding:0 var(--g);font-size:var(--text-size)}
+.foot-contact a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.foot-clients{display:flex;align-items:center;gap:var(--g);flex:1;min-width:0}
+.foot-clients .label{flex:none;width:calc(var(--side) - var(--g) * 2);margin:0;line-height:1.4}   /* ribbon starts on the content column */
+.ribbon{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ribbon .track{display:flex;align-items:center;gap:64px;width:max-content;animation:ribbon 60s linear infinite}
+.ribbon:hover .track{animation-play-state:paused}
+.ribbon img{height:var(--logo-band);width:auto;flex:none;cursor:default}
+/* name chip that follows the mouse over the logos */
+.tip{position:fixed;z-index:50;pointer-events:none;white-space:nowrap;background:var(--accent);color:var(--bg);padding:6px 10px 5px;border-radius:99px;
+  transform:translate(14px,-130%);opacity:0;transition:opacity .15s}
+.tip.on{opacity:1}
+.tip.flip{transform:translate(calc(-100% - 14px),-130%)}
+@keyframes ribbon{to{transform:translateX(calc(-50% - 32px))}}
+
+/* ---------- tonight's sky (B): three labelled lines ---------- */
+.sky{position:relative;display:flex;align-items:flex-end;gap:16px;padding-bottom:2px}
+.sky .cap{display:grid;justify-items:end;line-height:1.3}   /* both lines end on the same right edge */
+.sky .nm{font:400 18px/1.2 var(--serif)}
+.sky .nm .ar{margin-left:8px}
+.sky .line{font:400 18px/1.3 var(--serif);white-space:nowrap}
+.sky .ar-line{font:400 19px/1.5 var(--arabic);margin-top:1px}
+.sky .pill{display:inline-block;background:var(--accent);color:var(--bg);border-radius:99px;padding:4px 14px;font:inherit;transition:transform .2s}
+.sky .mn{display:inline-flex;align-items:center;gap:6px;font:400 16px/1.2 var(--serif);margin-top:3px}
+.sky .mn svg{width:15px;height:15px}
+/* tonight's manzil drawing: opens the wheel */
+.dial{width:50px;height:50px;flex:none;cursor:pointer;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.dial:hover{transform:scale(1.08)}
+.dial img,.dial svg{width:100%;height:100%;display:block;object-fit:contain}
+.sky .pop{position:absolute;z-index:31;right:0;top:calc(100% + 12px);width:360px;padding:18px 20px;background:var(--accent);color:var(--bg);
+  font:400 16px/1.42 var(--serif);opacity:0;pointer-events:none;transform:translateY(-4px);transition:opacity .2s,transform .2s;cursor:default}
+.sky .pop{display:none}
+.pop .k{font:500 10px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;opacity:.75;display:block;margin-bottom:6px}
+.pop .what{opacity:.8;font-size:14px;margin-bottom:12px}
+.pop .arn{direction:rtl;text-align:right;margin-top:8px;font-size:17px}
+.pop .open{display:block;margin-top:14px;font:500 10px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+
+/* ---------- the manāzil ring: floats over the site on its own ---------- */
+.wheel{position:fixed;z-index:100;top:calc(var(--top-h) - 6px);right:calc(var(--g) - 10px);width:min(540px,calc(100vw - 32px),calc(100vh - var(--top-h) - 210px));aspect-ratio:1;
+  opacity:0;pointer-events:none;transform:scale(.96) rotate(-4deg);transform-origin:85% 0;transition:opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.wheel.on{opacity:1;pointer-events:auto;transform:none}
+.wheel svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 14px 34px rgba(0,20,90,.22))}
+.wheel .disc{fill:var(--bg)}
+.wheel .grain{mix-blend-mode:multiply;opacity:.85;pointer-events:none}
+.wheel .seg{fill:var(--bg);stroke:var(--accent);stroke-width:.6;cursor:pointer;transition:fill .15s}
+.wheel .seg:hover{fill:#EEEEEE}
+.wheel .seg.today{fill:var(--accent)}
+.wheel .nm{font:400 14px var(--arabic);fill:var(--accent);pointer-events:none}
+.wheel .nm.today{fill:var(--bg)}
+.wheel .pointer line{stroke:var(--accent);stroke-width:1.2;stroke-linecap:round}
+.wheel .pointer path{fill:var(--accent)}
+.wheel .moon-in{color:var(--accent);pointer-events:none}
+.wheel .ssn{font:500 9px var(--sans);letter-spacing:.14em;text-transform:uppercase;fill:var(--accent)}
+/* ring on top, details box underneath */
+.wheel{aspect-ratio:auto}
+.wheel .ring{position:relative;width:100%;aspect-ratio:1}
+.wheel .centre{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;object-fit:contain;transform:translate(-50%,-50%);pointer-events:none}
+.wheel .close{position:absolute;top:9%;right:9%;width:30px;height:30px;border-radius:50%;background:var(--bg);color:var(--accent);
+  box-shadow:0 4px 14px rgba(0,20,90,.18);font:400 16px/30px var(--sans);text-align:center}
+.wheel .close:hover{background:var(--accent);color:var(--bg)}
+.wheel .box{position:relative;margin:-18px auto 0;width:88%;padding:20px 24px 16px;border-radius:12px;
+  background:var(--bg) url(img/paper-grain.jpg) center/300px;background-blend-mode:multiply;box-shadow:0 14px 34px rgba(0,20,90,.18)}
+.wheel .box .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.wheel .box h3{font:400 var(--title-size)/1.1 var(--serif);margin:0 0 6px}
+.wheel .box .k{font:500 10px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.wheel .box .ar-big{font:400 32px/1.1 var(--arabic);text-align:right}
+.wheel .box .ssn-ar{display:block;font-size:15px;margin-top:2px;opacity:.65}
+.wheel .box .notes{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px}
+.wheel .box .note{font:400 15px/1.4 var(--serif);text-align:center;margin-top:8px;opacity:.7}
+.wheel .box .note.ar{font:400 16px/1.6 var(--arabic);text-align:right}
+.wheel .box .saj{font:400 20px/1.6 var(--arabic);text-align:center;text-wrap:balance;margin-top:14px;color:var(--accent)}
+.wheel .box .src{display:block;text-align:center;margin-top:14px;font:500 9px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;opacity:.55}
+
+/* the RUMMA star, in brand blue, turning very slowly */
+.star{display:inline-block;width:.72em;height:.72em;margin-left:.28em;vertical-align:-.04em;background:var(--accent);
+  -webkit-mask:url(img/star.png) center/contain no-repeat;mask:url(img/star.png) center/contain no-repeat;animation:turn 40s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+
+/* ---------- right ---------- */
+main{grid-area:main;min-height:0;overflow-y:auto;padding:0 var(--g) var(--g) 0;scrollbar-width:thin;display:flex;flex-direction:column}
+.view[hidden]{display:none}
+
+/* projects */
+/* projects: rows of two, both images exactly the same height, shown whole */
+.gallery{display:flex;flex-direction:column;gap:var(--g)}
+.gallery .pair{display:flex;gap:var(--g);align-items:flex-start}
+.gallery .item{min-width:0}                                /* flex-grow = the image's aspect ratio, set in the script */
+.gallery .item img,.gallery .item video{display:block;width:100%;height:auto}
+.gallery .cap{margin-top:16px}
+.gallery h2{font-weight:400;font-size:var(--title-size);line-height:1.15}
+.gallery .meta{display:flex;gap:8px;align-items:center;margin:8px 0 10px}
+.gallery .tag{background:var(--accent);color:var(--bg);border-radius:99px;padding:3px 8px 2px;font-size:calc(var(--label-size) - 1px)}
+.gallery .tl{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.gallery .when{font-size:16px;opacity:.55;flex:none}
+.gallery .what{font-size:15px;line-height:1.45;margin-top:6px;max-width:34em;opacity:.7}   /* quieter than the title */
+
+/* projects as a slideshow: one at a time, moving on by itself; images are never cropped */
+:root{--img-h:calc(100vh - var(--top-h) - var(--g) - 330px)}   /* room left under the image for the caption, the arrows and the logo strip */
+.gallery.show{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+.show .slide{grid-area:1 / 1;min-width:0;opacity:0;pointer-events:none;transition:opacity .9s ease}
+.show .slide.on{opacity:1;pointer-events:auto}
+.show figure{display:table}                                   /* the caption takes the image's width */
+.show figure img,.show figure video{display:block;width:auto;height:auto;max-width:100%;max-height:var(--img-h);min-height:0}
+.show figcaption{display:table-caption;caption-side:bottom;padding-top:16px}
+.show-nav{grid-area:2 / 1;margin-top:22px;display:flex;align-items:center;gap:14px}
+.show-nav button{font:inherit;letter-spacing:inherit;color:inherit;padding:4px 2px}
+.show-nav button:hover{opacity:.6}
+.show-nav .n{min-width:3.6em;text-align:center}
+
+/* services: the video signifies this page */
+.svc-hero{position:relative;aspect-ratio:16/8;overflow:hidden;margin-bottom:var(--g)}
+.svc-hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateY(var(--hy,0)) scale(1.1)}
+.svc-hero .k{position:absolute;left:22px;bottom:20px;background:var(--accent);color:var(--bg);padding:4px 9px 3px}
+.tint{position:absolute;inset:0;background:var(--accent);mix-blend-mode:color;opacity:.22;pointer-events:none}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}
+.svc .n{margin-bottom:10px}
+.svc h3{font-weight:400;font-size:var(--title-size);line-height:1.15;margin-bottom:8px}
+.svc p{max-width:30em}
+.svc .eg{margin-top:10px;opacity:.7}
+
+/* ---------- client logos: at the end of the page, after the work ---------- */
+.logos-end{margin-top:auto;padding-top:var(--g)}   /* sits along the bottom of the first screen, so it is seen without scrolling */
+.logos-end .label{display:block;margin-bottom:14px}
+.logos-end{--logo-band:32px}   /* logo height (the BBC mark sits a little smaller) */
+
+/* services: run-in list, large Garamond, no numbers */
+.svc{display:block;max-width:34em}
+.svc-item{font:400 var(--title-size)/1.3 var(--serif);margin:0 0 18px;text-wrap:pretty}
+.svc-item .ds{opacity:.5}
+/* names + hover */
+.svc-h{position:relative;padding:4px 0 10px;cursor:default}
+.svc-h .nm{display:block;font:400 32px/1.15 var(--serif);transition:opacity .25s}
+.svc-h .ds{display:block;max-height:0;overflow:hidden;opacity:0;font-size:var(--text-size);transition:max-height .35s ease,opacity .3s ease,margin .3s ease}
+.svc-h:hover .ds{max-height:3em;opacity:1;margin-top:6px}
+.svc-hover:hover .svc-h .nm{opacity:.3}
+.svc-hover .svc-h:hover .nm{opacity:1}
+/* one line, separated by RUMMA stars */
+.svc-line{font:400 30px/1.45 var(--serif);max-width:none}
+.svc-line .sep{display:inline-block;width:.55em;height:.55em;margin:0 .45em;vertical-align:.08em;background:var(--accent);
+  -webkit-mask:url(img/star_hd.png) center/contain no-repeat;mask:url(img/star_hd.png) center/contain no-repeat}
+/* a project image swapped into the frame above */
+.hero-alt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease;z-index:2}
+.hero-alt.on{opacity:1}
+
+/* shorter laptop screens: the same layout with a tighter spacing unit, so the left column fits */
+@media (max-height:880px) and (min-width:761px){
+  :root{--g:32px}
+  aside .services li{line-height:1.32}
+}
+
+@media(max-width:760px){
+  /* phone: one 24px unit for every margin and gap (24 / 48 / 72), text and images on the same edges */
+  :root{--g:24px}
+  body{display:flex;flex-direction:column;overflow:visible;height:auto;min-height:100vh}
+  aside,main{display:contents}
+  .top{order:0;height:auto;padding:calc(var(--g) * 1.5) var(--g) 0;grid-template-columns:1fr;gap:0}
+  .top .logo{margin-left:0;width:calc(100% - 56px);max-width:300px;height:auto}
+  /* tonight's ṭāliʿ: a small moon pinned top right; pressing it opens the details card (no ring on phones) */
+  .top .sky{position:fixed;top:calc(var(--g) * 1.5 - 4px);right:var(--g);z-index:40;padding:0;gap:0}
+  .sky .cap{display:none}
+  .top .dial{width:36px;height:36px;padding:5px;border-radius:50%;background:var(--bg);box-shadow:0 3px 12px rgba(0,20,90,.14)}
+  .wheel{position:fixed;top:72px;left:12px;right:12px;width:auto;transform-origin:90% 0}
+  .wheel .ring{display:none}
+  .wheel .box{margin:0;width:100%;padding:18px 18px 14px}
+  aside .statement{order:1;margin:calc(var(--g) * 2) var(--g) calc(var(--g) * 2);font-size:21px;line-height:1.36;text-wrap:pretty}
+  .gallery.show{order:2;--img-h:66vw;overflow:hidden;transition:height .5s ease;padding:0 var(--g)}   /* height follows the project showing */
+  .show .slide{width:100%}
+  .show figure{display:block}
+  .show figure img,.show figure video{width:100%;max-height:none}
+  .show figcaption{display:block;padding:14px 0 0}
+  .show .slide .show-nav{margin:18px 0 0}
+  .gallery h2{font-size:20px}
+  .gallery .when{font-size:14px}
+  .gallery .what{font-size:15px;line-height:1.5}
+  aside > .label,aside > p:not(.statement),aside .contact{order:3;margin-left:var(--g);margin-right:var(--g)}
+  aside > .label{margin-bottom:12px}
+  aside > .label:first-of-type{margin-top:calc(var(--g) * 3)}
+  aside > p:not(.statement){font-size:17px;line-height:1.5;margin-bottom:var(--g)}
+  aside .contact .label{margin-top:calc(var(--g) * 2)}
+  aside .contact a{font-size:17px}
+  aside .grow{display:none}
+  .logos-end{order:4;margin:calc(var(--g) * 3) 0 calc(var(--g) * 2)}
+  .logos-end .label{margin:0 var(--g) 16px}
+  .logos-end{--logo-band:28px}
+  .foot{display:none}
+  .sky dl{display:none}
+}
+</style></head>
+<body>
+
+<header class="top">
+  <img class="logo" src="img/logo_blue.png" alt="RUMMA Studio">
+  <div class="sky" id="sky" title="Calculated live in your browser"></div>
+</header>
+
+<aside>
+  <p class="statement">A creative consultancy working across architecture, design, and research through Arab traditions of reading the sky and the desert.</p>
+
+
+  <span class="label">About us</span>
+  <p>RUMMA Studio translates historical environmental knowledge into spatial design, curated experiences, narratives, creative direction, cultural astronomy lectures, and commissioned research.</p>
+  <p>The studio is rooted in the research of <a class="ra" href="https://resistantatlas.com/"><svg class="ra-mark" viewBox="0 0 42 23" aria-hidden="true"><ellipse cx="21" cy="7.3" rx="20" ry="6.1"/><ellipse cx="21" cy="15.5" rx="20" ry="6.1"/></svg><span>Resistant Atlas</span></a>, an ongoing body of work studying and documenting Arab environmental knowledge.</p>
+
+
+
+  <div class="grow"></div>
+  <div class="contact"><span class="label">Contact us</span><a href="mailto:info@rummastudio.com">info@rummastudio.com</a></div>
+</aside>
+
+<main id="main">
+  <div class="gallery show" id="grid"></div>
+
+  <section class="logos-end">
+    <span class="label">Clients &amp; collaborators</span>
+    <div class="ribbon"><div class="track"></div></div>
+  </section>
+</main>
+
+
+<script>
+/* ===================== CONTENT: edit here ===================== */
+// client logos, recoloured in brand blue (img/logos/)
+const LOGOS = [
+  ['rcu','The Royal Commission for AlUla'],
+  ['balich','Balich Wonder Studio'],
+  ['husaak','Husaak Adventures'],
+  ['habitas','Our Habitas AlUla'],
+  ['banyan-tree','Banyan Tree AlUla'],
+  ['alula','Experience AlUla'],
+  ['columbia','Columbia University, New York'],
+  ['oxford','University of Oxford'],
+  ['kuwait-university','Kuwait University'],
+  ['kfas','Kuwait Foundation for the Advancement of Sciences (KFAS)'],
+  ['sheikh-abdullah-centre','Sheikh Abdullah Al Salem Cultural Centre'],
+  ['polidesign','POLI.design, Politecnico di Milano'],
+  ['lbs','London Business School'],
+  ['armchair-explorer','Armchair Explorer Podcast'],
+  ['bbc.svg','British Broadcasting Corporation (BBC)',.65],
+  ['traveling-panther','The Traveling Panther'],
+];
+
+// the 28 lunar stations (manāzil al-qamar): [Arabic, transliteration], in the same order as STAR_LON
+const MANAZIL = [
+  ['الثريا','al-Thurayyā'],
+  ['الدبران','al-Dabarān'],
+  ['الهقعة','al-Haqʿa'],
+  ['الهنعة','al-Hanʿa'],
+  ['الذراع','al-Dhirāʿ'],
+  ['النثرة','al-Nathra'],
+  ['الطرف','al-Ṭarf'],
+  ['الجبهة','al-Jabha'],
+  ['الزبرة','al-Zubra'],
+  ['الصرفة','al-Ṣarfa'],
+  ['العوّا','al-ʿAwwā'],
+  ['السماك','al-Simāk'],
+  ['الغفر','al-Ghafr'],
+  ['الزبانا','al-Zubānā'],
+  ['الإكليل','al-Iklīl'],
+  ['القلب','al-Qalb'],
+  ['الشولة','al-Shawla'],
+  ['النعايم','al-Naʿāyim'],
+  ['البلدة','al-Balda'],
+  ['سعد الذابح','Saʿd al-Dhābiḥ'],
+  ['سعد بلع','Saʿd Bulaʿ'],
+  ['سعد السعود','Saʿd al-Suʿūd'],
+  ['سعد الأخبية','Saʿd al-Akhbiya'],
+  ['المقدم','al-Muqaddam'],
+  ['المؤخر','al-Muʾakhkhar'],
+  ['الرشا','al-Rishā'],
+  ['الشرطين','al-Sharaṭayn'],
+  ['البطين','al-Buṭayn'],
+];
+
+// The ṭawāliʿ: the star rising at dawn, on fixed dates each year. Source: Al-Ojairi Scientific Center (مركز العجيري العلمي).
+// [start MM-DD, Arabic, transliteration, season (Arabic), season, English note, Arabic note] from alojeiri.com/ar/season,
+// then the classical rhymed saying (sajʿ) from Ibn Qutayba, Kitāb al-Anwāʾ (shamela.ws/book/9093). al-Zubra has none there: he gives this verse naming al-Kharāt (= al-Zubra); al-Muqaddam and al-Muʾakhkhar share the one saying for al-Dalw — same order as MANAZIL (al-Thurayyā first)
+const TAWALI = [
+  ['06-07','الثريا','al-Thurayyā','الثريا','al-Thurayyā','Extreme heat, dusty winds; plants dry up.','يشتد الحر - رياح السموم - تجف النباتات','إذا طلع النجم، فالحرّ في حدم، والعشب في حطم، والعانات في كدم'],
+  ['06-20','الدبران','al-Dabarān','التويبع','al-Tuwaybiʿ','The longest day and the shortest night.','غاية طول النهار و قصر الليل','إذا طلع الدبران، توقّدت الحزّان، وكرهت النيران، واستعرت الذبّان، ويبست الغدران'],
+  ['07-03','الهقعة','al-Haqʿa','الجوزاء الأولى','al-Jawzāʾ al-Ūlā','Heat peaks; daytime dust storms.','تشتد الحرارة - عواصف ترابية','إذا طلعت الهقعة، تقوّض الناس للقلعة، ورجعوا عن النّجعة، وأردفتها الهنعة'],
+  ['07-16','الهنعة','al-Hanʿa','الجوزاء الثانية','al-Jawzāʾ al-Thāniya','Heat waves; hot winds active by day.','جمرة القيظ - رياح السموم تنشط نهارا','إذا طلعت الجوزاء، توقّدت المعزاء، وكنست الظباء، وعرقت العلباء، وطاب الخباء'],
+  ['07-29','الذراع','al-Dhirāʿ','المرزم','al-Mirzam','Rising temperatures, dry weather.','ارتفاع درجات الحرارة - جفاف بالطقس','إذا طلعت الذراع، حسرت الشمس القناع، وأشعلت في الأفق الشعاع، وترقرق السراب بكل قاع'],
+  ['08-11','النثرة','al-Nathra','الكليبين','al-Kulaybīn','Hot days; a slight rise in temperature.','طقس حار نهاراً - ارتفاع طفيف بدرجات الحرارة','إذا طلعت النثرة، قنأت البسرة، وجُني النخل بكرة، وأوت المواشي حجرة'],
+  ['08-24','الطرفة','al-Ṭarfa','سهيل','Suhayl','Suhayl rises; humidity.','طلوع سهيل - رطوبة نسبية','إذا طلعت الطرفة، بكرت الخرفة، وكثرت الطّرفة، وهانت للضيف الكلفة'],
+  ['09-06','الجبهة','al-Jabha','سهيل','Suhayl','Humidity; the migration of turtle doves.','رطوبة نسبية - هجرة طيور القماري','إذا طلعت الجبهة، تحانّت الولهة، وتنازت السّفهة، وقلّت في الأرض الرّفهة'],
+  ['09-20','الزبرة','al-Zubra','سهيل','Suhayl','Humid days; mild nights.','نهاراً رطب - يعتدل الجو ليلا','إذا رأيت أنجماً من الأسد، جبهته أو الخراة والكتد، بال سهيل في الفضيخ ففسد'],
+  ['10-03','الصرفة','al-Ṣarfa','سهيل','Suhayl','The nights begin to lengthen; falcons migrate.','يبدأ الليل يطول - هجرة الصقور','إذا طلعت الصرفة، احتال كلّ ذي حرفة، وجفر كلّ ذي نطفة، وامتيز عن المياه زلفة'],
+  ['10-16','العواء','al-ʿAwwāʾ','الوسم','al-Wasm','Clouds and drizzle; houbara bustards migrate.','غيوم - رذاذ مطر - هجرة طيور الحباري','إذا طلعت العواء، ضرب الخباء، وطاب الهواء، وكره العراء، وشنّن السقاء'],
+  ['10-29','السماك','al-Simāk','الوسم','al-Wasm','Houbara migration; the rains increase.','هجرة طيور الحباري - تزداد كمية الأمطار','إذا طلع السماك، ذهبت العكاك، وقلّ على الماء اللكاك'],
+  ['11-11','الغفر','al-Ghafr','الوسم','al-Wasm','Temperatures fall; Najd sandgrouse migrate.','تنخفض الحرارة - هجرة طيور قطا نجد','إذا طلع الغفر، اقشعرّ السفر، وتربّل النضر، وحسن في العين الجمر'],
+  ['11-24','الزبانا','al-Zubānā','الوسم','al-Wasm','Temperatures drop; the end of autumn.','انخفاض بدرجات الحرارة - نهاية فصل الخريف','إذا طلعت الزبانى، أحدثت لكل ذي عيال شأناً، ولكل ذي ماشية هواناً'],
+  ['12-07','الإكليل','al-Iklīl','المربعانية','al-Murabbaʿāniyya','The start of al-Murabbaʿāniyya; bitterly cold winter.','أول المربعانية شتاء قارس البرودة','إذا طلع الإكليل، هاجت الفحول، وشمّرت الذيول، وتخوّفت السيول'],
+  ['12-20','القلب','al-Qalb','المربعانية','al-Murabbaʿāniyya','Clouds gather; the cold and the winds grow stronger.','تكثر الغيوم ويشتد البرد والرياح','إذا طلع القلب، جاء الشتاء كالكلب، وصار أهل البوادي في كرب'],
+  ['01-02','الشولة','al-Shawla','المربعانية','al-Murabbaʿāniyya','Frost; continued intense cold and fog.','صقيع واستمرار للبرودة الشديدة والضباب','إذا طلعت الشولة، أعجلت الشيخ البولة، واشتدّت على العائل العولة'],
+  ['01-15','النعايم','al-Naʿāyim','الشبط','al-Shabaṭ','Harsh, bitter cold; sandgrouse migrate.','برد شديد وقارس وفيه هجرة طيور القطا','إذا طلعت النعائم، توسّفت التهائم، وخلص البرد إلى كل نائم'],
+  ['01-28','البلدة','al-Balda','الشبط','al-Shabaṭ','Intense cold; breath turns to vapour.','برد شديد - يخرج البخار من الأفواه','إذا طلعت البلدة، حمّمت الجعدة، وأكلت القشدة، وقيل للبرد: اهده'],
+  ['02-10','سعد الذابح','Saʿd al-Dhābiḥ','العقارب','al-ʿAqārib','Water begins to rise in the branches; grass grows.','يبدأ فيه جريان الماء في العود ويكثر العشب','إذا طلع سعد الذابح، حمى أهله النابح، ونفع أهله الرائح، وتصبّح السارح'],
+  ['02-23','سعد بلع','Saʿd Bulaʿ','العقارب','al-ʿAqārib','Cold, winds and rain.','يكون فيه برد ورياح وامطار','إذا طلع سعد بلع، اقتحم الرّبع، ولحق الهبع، وصيد المرع، وصار في الأرض لمع'],
+  ['03-08','سعد السعود','Saʿd al-Suʿūd','الحميمين','al-Ḥamīmīn','The weather turns mild; the “old woman’s cold”.','يعتدل الجو وفيه برد العجوز','إذا طلع سعد السعود، نضر العود، ولانت الجلود، وكره الناس في الشمس القعود'],
+  ['03-21','سعد الأخبية','Saʿd al-Akhbiya','الحميمين','al-Ḥamīmīn','Warm weather; insects emerge.','طقس دافئ وتخرج فيه الحشرات والهوام','إذا طلع سعد الأخبية، دهنت الأسقية، ونزلت الأحوية، وتجاورت الأبنية'],
+  ['04-03','المقدم','al-Muqaddam','الذرعان','al-Dhirʿān','The spring migration of geese.','هجرة الطيور الوز الربيعي','إذا طلع الدلو، هيب الجزو، وأنسل العفو، وطلب اللهو الخلو'],
+  ['04-16','المؤخر','al-Muʾakhkhar','الذرعان','al-Dhirʿān','Rain; the grass turns green and reptiles emerge.','أمطار ويخضر العشب وخروج الزواحف','إذا طلع الدلو، هيب الجزو، وأنسل العفو، وطلب اللهو الخلو'],
+  ['04-29','الرشا','al-Rishā','الكنة','al-Kanna','Rising temperatures; birds migrate.','ارتفاع بدرجات الحرارة وهجرة طيور','إذا طلعت السمكة، نصبت الشبكة، وأمكنت الحركة، وتعلّقت بالثوب الحسكة'],
+  ['05-12','الشرطين','al-Sharaṭayn','الكنة','al-Kanna','Rising temperatures; the end of the rainy season.','ارتفاع بدرجات الحرارة - نهاية موسم الأمطار','إذا طلع الشرطان، استوى الزمان، وحضرت الأوطان، وتهادى الجيران'],
+  ['05-25','البطين','al-Buṭayn','الكنة','al-Kanna','Dry air; the heat increases.','جفاف بالجو - ازدياد بالحرارة','إذا طلع البطين، اقتضي الدّين، وظهر الزّين، واقتفي بالعطّار والقين'],
+];
+const SOURCE = 'Al-Ojairi Scientific Center · مركز العجيري العلمي';
+const SAJ_SOURCE = 'Ibn Qutayba, Kitāb al-Anwāʾ · ابن قتيبة، كتاب الأنواء';
+const dateOf = (mmdd, shift = 0) => new Date(2001, +mmdd.slice(0,2) - 1, +mmdd.slice(3) + shift);
+const fmtDay = d => d.toLocaleDateString('en-GB', {day:'numeric', month:'short'});
+function taliIndex(d = new Date()){
+  const md = String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  let k = -1;
+  TAWALI.forEach((t,i) => { if (t[0] <= md && (k < 0 || t[0] >= TAWALI[k][0])) k = i; });
+  return k < 0 ? TAWALI.findIndex(t => t[0] === '12-20') : k;      // 1 Jan falls in al-Qalb
+}
+function tali(k){
+  const t = TAWALI[k], next = TAWALI[(k + 1) % 28];
+  return { k, ar:t[1], name:t[2], seasonAr:t[3], season:t[4], note:t[5], arNote:t[6], saj:t[7], img: manzil(k).img,
+           range: fmtDay(dateOf(t[0])) + ' – ' + fmtDay(dateOf(next[0], -1)) };
+}
+
+// services: drawn from the roles across the projects. eg = related projects
+const SERVICES = [
+  { name:'Architecture & Interior Design', show:0, text:'Spaces and interiors shaped by Arab traditions of reading the sky.', eg:'The Astronomer’s Workshop' },
+  { name:'Experience Design', show:4, text:'Desert and night-sky experiences, events, guest journeys and dining.', eg:'Stargazing at Gharameel, Private Stargazing Experiences' },
+  { name:'Cultural Astronomy Lectures & Training', show:3, text:'Lectures, cultural astronomy content, and training for guides.', eg:'Private Stargazing Lectures, Stargazing at Gharameel' },
+  { name:'Creative Direction & Graphic Design', show:1, text:'Identity, print, posters and public activations.', eg:'Stargazing Stories, Sun Tracings Poster Series' },
+  { name:'Research, Media & Publications', show:5, text:'Research, presentations, voiceover and documentary contributions.', eg:'BBC, Armchair Explorer' },
+];
+
+const PROJECTS = [
+  { title:'Creative Direction', year:'2022', tags:['Media'],
+    disc:'Cultural Astronomy Research, Presentations, Media Contributions',
+    client:'the BBC, The Royal Commission for AlUla, Armchair Explorer, and others', img:'img/work/map.jpg', ar:1.778, video:'video/bgsite2_slide.mp4' },
+  { title:'Stargazing at Gharameel', year:'2020–23', tags:['Experiences'],
+    disc:'Desert Experience Design, Cultural Astronomy Content, Guide Training, Guest Journey',
+    client:'Husaak Adventures & The Royal Commission for AlUla', img:'img/work/gharameel.jpg', ar:2.241 },
+  { title:'Private Stargazing Lectures & Experiences', year:'2021–23', tags:['Experiences'],
+    disc:'Cultural Astronomy Lectures, Event Design, Guest Engagement, Graphic Design',
+    client:'Husaak Adventures, The Royal Commission for AlUla, The Traveling Panther, Banyan Tree AlUla, Our Habitas AlUla and Columbia University', img:'img/work/private-stargazing.jpg', ar:1.518 },
+  { title:'The Astronomer’s Workshop', year:'2024', tags:['Design'],
+    disc:'Interior Design, Interactive Art, Creative Direction',
+    client:'Balich WonderStudios & The Royal Commission for AlUla', img:'img/work/astronomers-workshop.jpg', ar:2.275 },
+  { title:'Stargazing Stories', year:'2023', tags:['Design'],
+    disc:'Graphic Design, Creative Direction, Public Activation',
+    client:'The Royal Commission for AlUla & AlUla Public Library', img:'img/work/stargazing-stories.jpg', ar:1.5 },
+  { title:'Sun Tracings Poster Series', year:'2023', tags:['Design'],
+    disc:'Graphic Design, Creative Direction',
+    client:'a private client', img:'img/work/sun-tracings.jpg', ar:2.0 },
+];
+/* =============================================================== */
+
+// moving ribbon of client logos (the set is repeated so the loop is seamless)
+const tip = document.createElement('div'); tip.className = 'tip label'; document.body.appendChild(tip);
+let logoStyle = 'blue';    // 'blue' = brand blue (chosen), 'color' = original colours
+function renderLogos(){
+  const dir = logoStyle === 'color' ? 'img/logos/color/' : 'img/logos/';
+  // optional third value scales a logo (e.g. the heavy BBC blocks sit smaller)
+  const one = LOGOS.map(([f,n,k=1]) => `<img src="${dir}${f.includes('.') ? f : f + '.png'}" alt="${n}" style="height:calc(var(--logo-band) * ${k})">`).join('');
+  document.querySelectorAll('.track').forEach(t => t.innerHTML = one + one);   // moving ribbons (pinned bar, end of page)
+  document.querySelectorAll('.logo-grid').forEach(g => g.innerHTML = one);     // still grid (in About)
+  // hovering a logo shows the institution's name in a chip that follows the mouse
+  document.querySelectorAll('.track img, .logo-grid img').forEach(im => {
+    im.onmouseenter = () => { tip.textContent = im.alt; tip.classList.add('on'); };
+    im.onmouseleave = () => tip.classList.remove('on');
+    im.onmousemove = e => { tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; tip.classList.toggle('flip', e.clientX > innerWidth - tip.offsetWidth - 40); };
+  });
+}
+renderLogos();
+
+
+
+// projects: a slideshow, one after another
+// 'A, B, C' → 'A, b and c' as one sentence
+const sentence = d => { const w = d.split(/,\s*/).map((x, i) => i ? x.toLowerCase() : x[0] + x.slice(1).toLowerCase());
+  return w.length > 1 ? w.slice(0, -1).join(', ') + ' and ' + w.at(-1) : w[0]; };
+const slide = (p, i) => `
+  <div class="slide${i ? '' : ' on'}"><figure>
+    ${p.video ? `<video src="${p.video}" poster="${p.img}" muted loop autoplay playsinline preload="auto"></video>`
+              : `<img src="${p.img}" alt="${p.title}">`}
+    <figcaption class="cap">
+      <div class="tl"><h2>${p.title}</h2><span class="when">${p.year}</span></div>
+      <p class="what">${sentence(p.disc)} for ${p.client}.</p>
+    </figcaption>
+  </figure></div>`;
+const show = document.getElementById('grid');
+show.innerHTML = PROJECTS.map(slide).join('') +
+  `<div class="show-nav label"><button class="prev" aria-label="Previous project">←</button><span class="n"></span><button class="next" aria-label="Next project">→</button></div>`;
+show.querySelectorAll('video').forEach(v => { v.muted = true; const go = () => v.play().catch(()=>{}); v.readyState > 2 ? go() : v.addEventListener('canplay', go, {once:true}); });
+// one project at a time; moves on every few seconds (longer on the video), pauses while the mouse is over it
+const slides = [...show.querySelectorAll('.slide')];
+let cur = 0, timer = null, paused = false;
+const goTo = k => {
+  slides[cur].classList.remove('on'); cur = (k + slides.length) % slides.length; slides[cur].classList.add('on');
+  const v = slides[cur].querySelector('video'); if (v) { v.muted = true; v.currentTime = 0; v.play().catch(() => {}); }
+  fitShow();
+  show.querySelector('.n').textContent = `${cur + 1} / ${slides.length}`;
+  clearTimeout(timer); if (!paused) timer = setTimeout(() => goTo(cur + 1), PROJECTS[cur].video ? 9000 : 5500);
+};
+const nav = show.querySelector('.show-nav');
+const phone = () => matchMedia('(max-width:760px)').matches;
+function fitShow(){
+  if (phone()) { slides[cur].appendChild(nav); show.style.height = slides[cur].offsetHeight + 'px'; }
+  else { show.appendChild(nav); show.style.height = ''; }
+}
+show.querySelectorAll('img, video').forEach(m => m.addEventListener(m.tagName === 'IMG' ? 'load' : 'loadedmetadata', fitShow));
+addEventListener('resize', fitShow);
+show.querySelector('.prev').onclick = () => goTo(cur - 1);
+show.querySelector('.next').onclick = () => goTo(cur + 1);
+show.addEventListener('mouseenter', () => { paused = true; clearTimeout(timer); });
+show.addEventListener('mouseleave', () => { paused = false; goTo(cur); });
+// swipe on phones
+let x0 = null;
+show.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive:true});
+show.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) goTo(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+goTo(0);
+// services: a plain list in the left column, under About
+// (the What we do list was removed; the About us sentence names what the studio does)
+
+const main = document.getElementById('main');
+
+// gentle parallax: images and the services video drift as you scroll
+const frames = [];
+function parallax(){
+  const vh = main.clientHeight;
+  frames.forEach(f => {
+    const r = f.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > vh) return;
+    const p = (r.top + r.height / 2) / vh - .5;
+    f.style.setProperty('--py', (p * -18).toFixed(1) + 'px');
+  });
+}
+main.addEventListener('scroll', () => requestAnimationFrame(parallax));
+addEventListener('resize', parallax); parallax();
+
+
+
+
+
+
+
+/* ---------- tonight's sky: moon phase (calculated locally) ---------- */
+function moonTonight(date = new Date()){
+  const SYNODIC = 29.530588853;                       // days between new moons
+  const REF = Date.UTC(2000, 0, 6, 18, 14);           // a known new moon
+  const age = ((((date - REF) / 864e5) % SYNODIC) + SYNODIC) % SYNODIC;
+  const f = age / SYNODIC;                            // 0 = new, .5 = full
+  const lit = Math.round((1 - Math.cos(2 * Math.PI * f)) / 2 * 100);
+  // principal phases only within about a day of the exact moment
+  const near = d => Math.abs(age - d) < 1;
+  const name = age < 1 || age > SYNODIC - 1 ? 'New Moon'
+    : near(SYNODIC / 4) ? 'First Quarter' : near(SYNODIC / 2) ? 'Full Moon' : near(SYNODIC * 3 / 4) ? 'Last Quarter'
+    : f < .25 ? 'Waxing Crescent' : f < .5 ? 'Waxing Gibbous' : f < .75 ? 'Waning Gibbous' : 'Waning Crescent';
+  return { f, lit, name };
+}
+function moonSVG(f){
+  const r = 13, c = 15, k = Math.cos(2 * Math.PI * f), rx = Math.abs(k) * r;
+  const waxing = f < .5;
+  const outer = waxing ? `M${c},${c-r} A${r},${r} 0 0 1 ${c},${c+r}` : `M${c},${c-r} A${r},${r} 0 0 0 ${c},${c+r}`;
+  const sweep = waxing ? (k > 0 ? 0 : 1) : (k < 0 ? 0 : 1);
+  const lit = `${outer} A${rx},${r} 0 0 ${sweep} ${c},${c-r} Z`;
+  return `<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="currentColor" stroke-width="1"/><path d="${lit}" fill="currentColor"/></svg>`;
+}
+// station number counts from al-Sharaṭayn (1) to al-Rishā (28); drawings are img/manazil/<number>.png
+const manzil = k => { const n = ((k + 2) % 28) + 1; return { k, n, ar: MANAZIL[k][0], name: MANAZIL[k][1], img: `img/manazil/stars/${n}.png`, thumb: `img/manazil/stars/${n}.png` }; };   // circled stars, drawn as RUMMA stars
+
+// (B) the three labelled lines + hover card
+/* ---------- the moon's manzil tonight ----------
+   Moon longitude: standard low-precision lunar theory (main periodic terms, accurate to ~0.3°).
+   Each manzil is tied to its marker star(s); the moon is in the station whose stars it is closest to.
+   Star longitudes are ecliptic, J2000, in MANAZIL order (al-Thurayyā first); precession is added for today. */
+const STAR_LON = [60.0, 69.8, 83.7, 99.1, 111.7, 127.2, 137.9, 149.8, 161.3, 171.6, 185.0, 203.8, 213.0, 225.1,
+                  242.6, 249.8, 264.6, 278.0, 290.0, 303.8, 314.0, 323.4, 336.7, 356.0, 11.7, 30.4, 34.0, 50.2];
+const rad = Math.PI / 180, norm = x => ((x % 360) + 360) % 360;
+function moonLongitude(date = new Date()){
+  const T = (date / 864e5 + 2440587.5 - 2451545) / 36525;
+  const L = 218.3164477 + 481267.88123421 * T, D = 297.8501921 + 445267.1114034 * T, M = 357.5291092 + 35999.0502909 * T,
+        Mp = 134.9633964 + 477198.8675055 * T, F = 93.2720950 + 483202.0175233 * T, sn = x => Math.sin(x * rad);
+  return norm(L + 6.289*sn(Mp) + 1.274*sn(2*D-Mp) + 0.658*sn(2*D) + 0.214*sn(2*Mp) - 0.186*sn(M) - 0.114*sn(2*F)
+    + 0.059*sn(2*D-2*Mp) + 0.057*sn(2*D-M-Mp) + 0.053*sn(2*D+Mp) + 0.046*sn(2*D-M) + 0.041*sn(Mp-M) - 0.035*sn(D) - 0.030*sn(Mp+M));
+}
+function starLons(date = new Date()){ const T = (date / 864e5 + 2440587.5 - 2451545) / 36525; return STAR_LON.map(x => norm(x + 1.397 * T)); }
+const arcDist = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
+/* The manzil by traditional reckoning (طريقة ابن عربي, as published daily by moon.hassansalam.com):
+   the moon's MEAN motion through 28 equal sectors, al-Sharaṭayn beginning at 23.454° ecliptic longitude.
+   Calibrated against six published change times (30 Sep – 5 Oct 2026); they agree to within a few minutes. */
+const SECTOR = 360 / 28, SHARATAYN_START = 23.454;
+function moonMeanLongitude(date = new Date()){
+  const T = (date / 864e5 + 2440587.5 - 2451545) / 36525;
+  return norm(218.3164477 + 481267.88123421 * T);
+}
+function moonManzil(date = new Date()){
+  const lon = moonMeanLongitude(date);
+  const station = Math.floor(norm(lon - SHARATAYN_START) / SECTOR);   // 0 = al-Sharaṭayn … 27 = al-Rishā
+  return { k: (station + 26) % 28, lon };                              // MANAZIL starts at al-Thurayyā (station 2)
+}
+const WHAT_MANZIL = 'The moon passes through 28 lunar stations, the manāzil, each month, about one a night. Each station is marked by its own star or group of stars.';
+
+(function(){
+  const m = moonTonight(), t = tali(taliIndex());
+  const sky = document.getElementById('sky');
+  sky.innerHTML = `
+    <div class="cap">
+      <div class="line">Today’s rising star is ${t.name}</div>
+      <div class="line ar-line" dir="rtl" lang="ar">النجم الطالع اليوم ${t.ar}</div>
+    </div>
+    <button class="dial" aria-label="Open the year of the ṭawāliʿ">${moonSVG(m.f)}</button>`;
+  sky.style.cursor = 'pointer';
+  const touchy = () => matchMedia('(max-width:760px), (hover:none)').matches;
+  sky.addEventListener('mouseenter', () => { if (!touchy()) openWheel(); });
+  sky.addEventListener('mouseleave', () => { if (!touchy()) maybeClose(); });
+  sky.addEventListener('click', () => {
+    if (touchy()) { if (wheel.classList.contains('on')) closeWheel(); else { pinned = true; openWheel(); } return; }
+    pinned = !pinned || !wheel.classList.contains('on'); openWheel(); });
+})();
+
+// the wheel of all 28 manāzil, drawn as an SVG ring
+const wheel = document.createElement('div');
+wheel.className = 'wheel';
+document.body.appendChild(wheel);
+let pinned = false, hideT;
+function openWheel(){ buildWheel(); clearTimeout(hideT); wheel.classList.add('on'); }
+function closeWheel(){ pinned = false; wheel.classList.remove('on'); }
+function maybeClose(){ clearTimeout(hideT); hideT = setTimeout(() => { if (!pinned && !wheel.matches(':hover') && !document.getElementById('sky').matches(':hover')) closeWheel(); }, 250); }
+wheel.addEventListener('mouseenter', () => clearTimeout(hideT));
+wheel.addEventListener('mouseleave', maybeClose);
+document.addEventListener('click', e => { if (!wheel.contains(e.target) && !document.getElementById('sky').contains(e.target)) closeWheel(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeWheel(); });
+
+function buildWheel(){
+  if (wheel.dataset.built) return; wheel.dataset.built = 1;
+  const C = 300, R1 = 178, R2 = 258, RS = 274;
+  const today = taliIndex();
+  // the astronomical year starts with al-Thurayyā (7 Jun) at the top and runs clockwise
+  const start = dateOf('06-07');
+  const ang = mmdd => { let d = (dateOf(mmdd) - start) / 864e5; if (d < 0) d += 365; return d / 365 * 360 - 90; };
+  const pt = (r, a) => [C + r * Math.cos(a * rad), C + r * Math.sin(a * rad)];
+  let segs = '', names = '';
+  TAWALI.forEach((t, k) => {
+    const s0 = ang(t[0]), e0 = ang(TAWALI[(k + 1) % 28][0]), s1 = e0 <= s0 ? e0 + 360 : e0;
+    const [x0,y0] = pt(R2,s0), [x1,y1] = pt(R2,s1), [x2,y2] = pt(R1,s1), [x3,y3] = pt(R1,s0), on = k === today;
+    segs += `<path class="seg${on?' today':''}" data-k="${k}" d="M${x0},${y0} A${R2},${R2} 0 0 1 ${x1},${y1} L${x2},${y2} A${R1},${R1} 0 0 0 ${x3},${y3} Z"/>`;
+    const am = (s0 + s1) / 2, [tx,ty] = pt((R1 + R2) / 2, am); let rot = am; if (norm(am) > 90 && norm(am) < 270) rot += 180;
+    names += `<text class="nm${on?' today':''}" x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="central" transform="rotate(${rot} ${tx} ${ty})">${t[1]}</text>`;
+  });
+  // a small pointer from the centre to today's ṭāliʿ, and tonight's moon inside the ring at its actual manzil
+  const midA = k => { const s0 = ang(TAWALI[k][0]), e0 = ang(TAWALI[(k + 1) % 28][0]); return (s0 + (e0 <= s0 ? e0 + 360 : e0)) / 2; };
+  const tA = midA(today), mk = moonManzil().k;
+  const [px0,py0] = pt(110, tA), [px1,py1] = pt(R1 - 22, tA), [hx,hy] = pt(R1 - 13, tA), [lx,ly] = pt(R1 - 23, tA - 2.2), [rx,ry] = pt(R1 - 23, tA + 2.2);
+  const pointer = `<g class="pointer"><line x1="${px0}" y1="${py0}" x2="${px1}" y2="${py1}"/><path d="M${hx},${hy} L${lx},${ly} L${rx},${ry} Z"/></g>`;
+  const [mx,my] = pt(140, midA(mk) + (mk === today ? 7 : 0));   // nudged aside if it shares the pointer's station
+  const moonMark = moonSVG(moonTonight().f).replace('<svg ', `<svg class="moon-in" x="${mx - 16}" y="${my - 16}" width="32" height="32" `);
+  // season names around the outside, one per run of consecutive ṭawāliʿ
+  let seasons = '', i = 0;
+  while (i < 28) {
+    const s0 = TAWALI[i][4]; let j = i; while (j + 1 < 28 && TAWALI[j + 1][4] === s0) j++;
+    if (s0) {
+      const a0 = ang(TAWALI[i][0]), ar = ang(TAWALI[(j + 1) % 28][0]), a1 = ar <= a0 ? ar + 360 : ar, am = (a0 + a1) / 2;
+      const [tx,ty] = pt(RS, am); let rot = am + 90; if (norm(am) > 0 && norm(am) < 180) rot -= 180;
+      seasons += `<text class="ssn" x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="central" transform="rotate(${rot} ${tx} ${ty})">${TAWALI[i][3]}</text>`;
+    }
+    i = j + 1;
+  }
+  wheel.innerHTML = `
+    <div class="ring">
+      <svg viewBox="0 0 600 600" aria-label="The year of the 28 ṭawāliʿ">
+        <defs><pattern id="grain" patternUnits="userSpaceOnUse" width="300" height="300"><image href="img/paper-grain.jpg" width="300" height="300"/></pattern></defs>
+        <circle class="disc" cx="${C}" cy="${C}" r="${R1}"/>
+        ${segs}
+        <circle class="grain" cx="${C}" cy="${C}" r="${R2}" fill="url(#grain)"/>
+        ${names}${seasons}
+        <circle cx="${C}" cy="${C}" r="${R1 - 12}" fill="none" stroke="var(--accent)" stroke-width=".6" stroke-dasharray="2 5"/>
+        ${pointer}${moonMark}
+      </svg>
+      <img class="centre" id="wheel-drawing" alt="">
+      <button class="close" aria-label="Close">×</button>
+    </div>
+    <div class="box" id="wheel-info"></div>`;
+  const info = document.getElementById('wheel-info'), drawing = document.getElementById('wheel-drawing');
+  const showInfo = k => { const t = tali(k);
+    drawing.src = t.img; drawing.alt = 'The stars of ' + t.name;
+    info.innerHTML = `
+      <div class="head">
+        <div><h3>${t.name}</h3><span class="k">${t.range}${t.season ? ' · ' + t.season : ''}${k === today ? ' · Today' : ''}</span></div>
+        <div class="ar-big" dir="rtl" lang="ar">${t.ar}</div>
+      </div>
+      <p class="saj" dir="rtl" lang="ar">${t.saj}</p>
+      <p class="note">${t.note}</p>
+      <span class="src">Al-Ojairi Scientific Center · Ibn Qutayba, Kitāb al-Anwāʾ</span>`; };
+  showInfo(today);
+  wheel.querySelectorAll('.seg').forEach(p => { p.onmouseenter = () => showInfo(+p.dataset.k); });
+  wheel.querySelector('svg').onmouseleave = () => showInfo(today);
+  wheel.querySelector('.close').onclick = e => { e.stopPropagation(); closeWheel(); };
+}
+
+</script>
+</body></html>
